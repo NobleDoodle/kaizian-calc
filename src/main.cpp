@@ -16,19 +16,18 @@
 
 int main(int argc, char *argv[]) {
     QGuiApplication app(argc, argv);
-    app.setApplicationName(QStringLiteral("omacalc"));
-    app.setDesktopFileName(QStringLiteral("omacalc"));
-    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("omacalc")));
+    app.setApplicationName(QStringLiteral("kaizian-calc"));
+    app.setDesktopFileName(QStringLiteral("kaizian-calc"));
+    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("kaizian-calc")));
 
     QFontDatabase::addApplicationFont(QStringLiteral(":/fonts/iAWriterMonoS-Regular.ttf"));
     QFontDatabase::addApplicationFont(QStringLiteral(":/fonts/iAWriterMonoS-Bold.ttf"));
-    app.setOrganizationName(QStringLiteral("Omacom"));
-    app.setOrganizationDomain(QStringLiteral("omacom.io"));
+    app.setOrganizationName(QStringLiteral("Kaizian"));
 
     QQuickStyle::setStyle(QStringLiteral("Material"));
 
     // Installed before anything is translated, and every qsTr() binding is
-    // re-evaluated when the Omarchy language changes.
+    // re-evaluated when the desktop language changes.
     Translator translator;
     app.installTranslator(&translator);
 
@@ -71,7 +70,7 @@ int main(int argc, char *argv[]) {
 
     engine.load(QUrl(QStringLiteral("qrc:/Main.qml")));
     if (engine.rootObjects().isEmpty()) {
-        qCritical() << "Could not load the Omacalc interface; resource available:"
+        qCritical() << "Could not load the calculator interface; resource available:"
                     << QFile::exists(QStringLiteral(":/Main.qml"));
         return -1;
     }

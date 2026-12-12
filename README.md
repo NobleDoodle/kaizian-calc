@@ -1,13 +1,15 @@
-# Omacalc
+# Kaizian Calculator
 
-A dead-simple calculator built with Qt Quick and C++ that automatically follows the Omarchy theme and system dark/light mode.
+A dead-simple calculator built with Qt Quick and C++ that automatically follows the Kaizian theme and system dark/light mode.
 
-<img width="800" alt="Omacalc with the Tokyo Night theme" src="screenshots/omacalc.png" />
+Kaizian's fork of [Omacalc](https://github.com/omacom-io/omacalc) (MIT), with Kaizian's names and paths; [Kaizian](https://github.com/NobleDoodle/kaizian) builds it as the `kaizian-calc` package.
+
+<img width="800" alt="The calculator with the Tokyo Night theme" src="screenshots/kaizian-calc.png" />
 
 
 ## Install
 
-Install via the Omarchy Package Repository via the `omacalc` package.
+Kaizian installs it as the `kaizian-calc` package.
 
 ## Usage
 
@@ -37,9 +39,9 @@ Everything works from the keyboard too:
 - `Ctrl+C` or `Super+C` copies the result, without separators.
 - `Ctrl+V` or `Super+V` pastes a number, with or without separators.
 
-Colors follow the current Omarchy theme (`~/.local/state/omarchy/current/theme/colors.toml`)
+Colors follow the current Kaizian theme (`~/.local/state/kaizian/current/theme/colors.toml`)
 and re-tint live when the theme changes. Text follows the desktop text size —
-`omarchy display text size`, or GNOME's `text-scaling-factor`.
+`kaizian display text size`, or GNOME's `text-scaling-factor`.
 
 ## Requirements
 
@@ -52,4 +54,4 @@ IBM Plex, copyright IBM Corp.
 
 ## Development
 
-`bin/build` compiles `build/omacalc` with CMake, and `bin/test` builds and runs the tests offscreen. Building needs `cmake`, `make`, and a C++ compiler on top of the Qt packages above. The package itself is built in [omarchy-pkgs](https://github.com/omacom/omarchy-pkgs/tree/master/pkgbuilds/omacalc).
+`bin/build` compiles `build/kaizian-calc` with CMake, and `bin/test` builds and runs the tests offscreen. Building needs `cmake`, `make`, and a C++ compiler on top of the Qt packages above. The package itself is built in [omarchy-pkgs](https://github.com/omacom/omarchy-pkgs/tree/master/pkgbuilds/omacalc).

@@ -71,15 +71,15 @@ Backend::Backend(QObject *parent) : QObject(parent) {
     // was the tiled or maximized rectangle, and the maximized flag was set for
     // a normal window, so the next launch filled the screen. Drop both keys.
     discardSavedWindowGeometry();
-    loadOmarchyTheme();
-    watchOmarchyTheme();
+    loadDesktopTheme();
+    watchDesktopTheme();
     connect(&m_themeWatcher, &QFileSystemWatcher::fileChanged, this, [this]() {
-        loadOmarchyTheme();
-        watchOmarchyTheme();
+        loadDesktopTheme();
+        watchDesktopTheme();
     });
     connect(&m_themeWatcher, &QFileSystemWatcher::directoryChanged, this, [this]() {
-        loadOmarchyTheme();
-        watchOmarchyTheme();
+        loadDesktopTheme();
+        watchDesktopTheme();
     });
 }
 
@@ -541,7 +541,7 @@ void Backend::setDarkMode(bool darkMode) {
         return;
 
     m_darkMode = darkMode;
-    loadOmarchyTheme();
+    loadDesktopTheme();
     emit darkModeChanged();
 }
 
@@ -553,9 +553,9 @@ void Backend::setTextScale(qreal textScale) {
     emit textScaleChanged();
 }
 
-void Backend::loadOmarchyTheme() {
+void Backend::loadDesktopTheme() {
     const QString colorsPath = QDir::homePath()
-        + QStringLiteral("/.local/state/omarchy/current/theme/colors.toml");
+        + QStringLiteral("/.local/state/kaizian/current/theme/colors.toml");
     QString themeMode;
     QString themeBackground;
     QString themeForeground;
@@ -627,13 +627,13 @@ void Backend::loadOmarchyTheme() {
     emit themeColorsChanged();
 }
 
-void Backend::watchOmarchyTheme() {
+void Backend::watchDesktopTheme() {
     const QStringList watched = m_themeWatcher.files() + m_themeWatcher.directories();
     if (!watched.isEmpty())
         m_themeWatcher.removePaths(watched);
 
     const QString currentDir = QDir::homePath()
-        + QStringLiteral("/.local/state/omarchy/current");
+        + QStringLiteral("/.local/state/kaizian/current");
     const QString themeDir = currentDir + QStringLiteral("/theme");
     const QString colorsPath = themeDir + QStringLiteral("/colors.toml");
 

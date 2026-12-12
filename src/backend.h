@@ -64,8 +64,8 @@ private:
     void beginEditingAfterResult();
     void clearEvaluation();
     static QString prettyExpression(const QStringList &tokens);
-    void loadOmarchyTheme();
-    void watchOmarchyTheme();
+    void loadDesktopTheme();
+    void watchDesktopTheme();
     void discardSavedWindowGeometry();
 
     QStringList m_tokens;
